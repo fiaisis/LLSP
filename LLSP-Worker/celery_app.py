@@ -14,8 +14,8 @@ from tempfile import TemporaryDirectory
 from typing import Any
 from urllib.parse import quote
 
-import requests  # type: ignore[import-untyped]
-from celery import Celery, Task  # type: ignore
+import requests
+from celery import Celery, Task
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +33,7 @@ app.conf.update(
 )
 
 
-class ReportingTask(Task):  # type: ignore
+class ReportingTask(Task):
     """
     Custom Celery Task base class for reporting task outcomes.
 
@@ -125,7 +125,7 @@ class ReportingTask(Task):  # type: ignore
             logger.exception("Failed to report task outcome to API")
 
 
-@app.task(base=ReportingTask, max_retries=0)  # type: ignore # the source decorator is untyped
+@app.task(base=ReportingTask, max_retries=0)
 def exec_script(script: str, *, job_id: int) -> dict[str, Any]:
     """
     Execute a Python script in a subprocess.

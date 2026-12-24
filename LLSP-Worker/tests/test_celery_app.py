@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import ANY, MagicMock, patch
 
 import pytest
-import requests  # type: ignore[import-untyped]
+import requests
 from celery_app import ReportingTask, exec_script
 
 

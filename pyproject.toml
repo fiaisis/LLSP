@@ -34,6 +34,7 @@ select = [
     "PERF", # Perflint - Flag performance antipatterns
     "RUF", # Ruff specific rules
     "D", # pydocstyle - Docstring style checking
+    "ANN", # flake8-annotations - Enforce type annotations
 ]
 ignore = [
     "S101", # flake8-bandit - Use of assert (all over pytest tests)
@@ -41,7 +42,27 @@ ignore = [
     "COM812", # Conflicts with the formatter
     "D211", # Conflicts with its own rules: D203
     "D104", "D203", "D205", "D212", "D400", "D415", # Overzealous docstring checker
+    "ANN401", # Allow explicit typing.Any (matches mypy --strict)
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN"]
 
 [tool.ruff.lint.pylint]
 max-args = 10
+
+[tool.ty.src]
+include = ["LLSP-API", "LLSP-Worker"]
+exclude = ["LLSP-Worker/build"]
+
+[tool.ty.environment]
+extra-paths = ["LLSP-API", "LLSP-Worker"]
+
+[tool.ty.analysis]
+strict-equality-semantics = true
+
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+missing-type-argument = "error"
+unsound-return = "error"
+unsound-assignment = "error"

@@ -14,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any
 
 import pytest
-import requests  # type: ignore[import-untyped]
+import requests
 
 API_URL = os.getenv("API_BASE_URL", "http://localhost:8000")
 API_KEY = os.getenv("LLSP_API_KEY", "secret-token")
