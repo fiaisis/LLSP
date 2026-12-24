@@ -10,7 +10,7 @@ import os
 import sys
 from typing import Annotated, Any
 
-from celery import Celery  # type: ignore
+from celery import Celery
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from model import ExecIn, Task, TaskState

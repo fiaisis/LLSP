@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from celery import states  # type: ignore
+from celery import states
 from model import TaskState
 
 
